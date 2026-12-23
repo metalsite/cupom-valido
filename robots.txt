@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://metalsite.github.io/cupom-valido/sitemap.xml
