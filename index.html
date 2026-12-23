@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cupom Válido — Cupons de desconto verificados no Brasil</title>
-<meta name="description" content="Catálogo brasileiro de cupons de desconto com status VÁLIDO ou NÃO VERIFICADO, fonte, validade e última verificação. Vitrine estática gerada em 23/12/2026; versão completa atualizada de hora em hora no Muse.">
+<meta name="description" content="Catálogo brasileiro de cupons de desconto com status VÁLIDO ou NÃO VERIFICADO, fonte, validade e última verificação. Página atualizada automaticamente de hora em hora a partir do banco do Cupom Válido.">
 <link rel="canonical" href="https://metalsite.github.io/cupom-valido/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cupom Válido — Cupons de desconto no Brasil">
-<meta property="og:description" content="142 cupons em 23 lojas neste snapshot de 23/12/2026, com fonte e status de verificação.">
+<meta property="og:description" content="142 cupons em 23 lojas, atualizados de hora em hora, com fonte e status de verificação.">
 <meta property="og:url" content="https://metalsite.github.io/cupom-valido/">
 <meta name="theme-color" content="#0b3d2e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Cupom Válido","url":"https://metalsite.github.io/cupom-valido/","inLanguage":"pt-BR","description":"Catálogo brasileiro de cupons de desconto com fonte, validade e status de verificação."}</script>
@@ -47,16 +47,16 @@ footer{background:#102018;color:#dfeee5;padding:24px 0;line-height:1.6}footer a{
 <header><div class="wrap">
 <div class="logo">CUPOM <span>VÁLIDO</span></div>
 <p class="sub">Cupons de desconto para consumidores brasileiros, com fonte, validade, condições e status de verificação. <strong>VÁLIDO</strong> só quando confirmado por fonte oficial; o restante é marcado honestamente como <strong>NÃO VERIFICADO</strong>.</p>
-<div class="stats" aria-label="Estatísticas do snapshot">
-<div class="stat"><b id="stTotal">142</b><small>cupons neste snapshot</small></div>
+<div class="stats" aria-label="Estatísticas do catálogo">
+<div class="stat"><b id="stTotal">142</b><small>cupons cadastrados</small></div>
 <div class="stat"><b>2</b><small>válidos (fonte oficial)</small></div>
 <div class="stat"><b>140</b><small>não verificados</small></div>
 <div class="stat"><b>23</b><small>lojas</small></div>
-<div class="stat"><b>23/12/2026</b><small>gerado às 12:10 (Brasília)</small></div>
+<div class="stat"><b>23/12/2026</b><small>atualizado às 12:21 (Brasília)</small></div>
 </div>
 </div></header>
 <main class="wrap">
-<div class="notice"><strong>Vitrine estática:</strong> esta página do GitHub Pages é uma fotografia do catálogo gerada em <strong>23/12/2026 às 12:10 (America/Sao_Paulo)</strong>, com última verificação dos cupons em 23/12/2026 às 11:54. Ela não se atualiza sozinha. A versão completa, com banco de dados e coleta automática de hora em hora, está em <a href="https://muse.ai/s/cupom-valido-xiv7fxtxwxggxcxpo/-NzZGpTAanbxneFNMTI9XX5OLJ_uPzzL-sGlST0SIIY" rel="noopener">Cupom Válido no Muse</a>.</div>
+<div class="notice"><strong>Versão válida e atualizada:</strong> esta página é atualizada automaticamente <strong>de hora em hora</strong> a partir do banco do Cupom Válido (coleta horária de cupons + sincronização horária para o GitHub). Última atualização desta página: <strong>23/12/2026 às 12:21 (America/Sao_Paulo)</strong>; última verificação dos cupons em 23/12/2026 às 11:54. Versão completa com painel e estatísticas: <a href="https://muse.ai/s/cupom-valido-xiv7fxtxwxggxcxpo/-NzZGpTAanbxneFNMTI9XX5OLJ_uPzzL-sGlST0SIIY" rel="noopener">Cupom Válido no Muse</a>.</div>
 <div class="controls" role="search">
 <label>Buscar<input id="q" type="search" placeholder="Loja, código ou produto…" aria-label="Buscar cupons"></label>
 <label>Categoria<select id="cat" aria-label="Filtrar por categoria"><option value="">Todas</option></select></label>
@@ -69,7 +69,7 @@ footer{background:#102018;color:#dfeee5;padding:24px 0;line-height:1.6}footer a{
 <p id="empty" hidden>Nenhum cupom encontrado com esses filtros.</p>
 </main>
 <footer><div class="wrap">
-<p><strong>Cupom Válido</strong> — snapshot estático de 23/12/2026. Confira sempre as condições na loja antes de comprar; cupons NÃO VERIFICADOS foram encontrados em fontes públicas, mas não testados em carrinho.</p>
+<p><strong>Cupom Válido</strong> — atualizado de hora em hora · última atualização 23/12/2026 às 12:21 (Brasília). Confira sempre as condições na loja antes de comprar; cupons NÃO VERIFICADOS foram encontrados em fontes públicas, mas não testados em carrinho.</p>
 <p>Versão completa e atualizada de hora em hora: <a href="https://muse.ai/s/cupom-valido-xiv7fxtxwxggxcxpo/-NzZGpTAanbxneFNMTI9XX5OLJ_uPzzL-sGlST0SIIY" rel="noopener">abrir no Muse</a></p>
 </div></footer>
 <script>
@@ -270,7 +270,7 @@ function render(){
  if(sort.value==='discount')list.sort((a,b)=>((b[3]||0)-(a[3]||0))||((b[4]||0)-(a[4]||0)));
  if(sort.value==='store')list.sort((a,b)=>a[0].localeCompare(b[0],'pt-BR')||a[1].localeCompare(b[1]));
  if(sort.value==='expiring')list.sort((a,b)=>(a[6]||'9999').localeCompare(b[6]||'9999'));
- count.textContent=list.length+' cupom(ns) encontrado(s) de '+C.length+' neste snapshot.';
+ count.textContent=list.length+' cupom(ns) encontrado(s) de '+C.length+' no catálogo.';
  empty.hidden=list.length>0;
  grid.innerHTML=list.map(c=>{
   const src=SRC[c[8]];
