@@ -2,11 +2,11 @@
 
 Página pública oficial do **Cupom Válido**: https://metalsite.github.io/cupom-valido/
 
-Atualizada automaticamente **de hora em hora** a partir do banco do aplicativo Cupom Válido (coleta horária de cupons + sincronização horária para este repositório). Última atualização: **23/12/2026 às 13:21 (America/Sao_Paulo)**.
+Atualizada automaticamente **de hora em hora** a partir do banco do aplicativo Cupom Válido (coleta horária de cupons + sincronização horária para este repositório). Última atualização: **23/12/2026 às 14:24 (America/Sao_Paulo)**.
 
-- **142 cupons** em **23 lojas**
-- **2 VÁLIDOS** (confirmados por fonte oficial) e **140 NÃO VERIFICADOS** (encontrados em fontes públicas, não testados em carrinho)
-- Última verificação dos cupons: 23/12/2026 às 11:54 (Brasília)
+- **149 cupons** em **27 lojas**
+- **2 VÁLIDOS** (confirmados por fonte oficial) e **147 NÃO VERIFICADOS** (encontrados em fontes públicas, não testados em carrinho)
+- Última verificação dos cupons: 23/12/2026 às 13:22 (Brasília)
 - Cada cupom mostra código, condições, validade, categorias e link da fonte
 
 Versão completa, com banco de dados, painel administrativo e estatísticas:
