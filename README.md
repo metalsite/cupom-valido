@@ -13,3 +13,7 @@ Versão completa, com banco de dados, painel administrativo e estatísticas:
 https://muse.ai/s/cupom-valido-xiv7fxtxwxggxcxpo/-NzZGpTAanbxneFNMTI9XX5OLJ_uPzzL-sGlST0SIIY
 
 Confira sempre as condições na loja antes de comprar.
+
+## Eletrodomésticos em promoção
+
+Seção com 12 ofertas de eletrodomésticos com links de afiliado Shopee (Sub_id `cupomvalido`), gerados em 24/12/2026; dados em `eletrodomesticos.json`. A sincronização horária deve preservar esta seção ao regenerar a página.
