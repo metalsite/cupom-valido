@@ -39,6 +39,13 @@ button.copy:focus-visible,a:focus-visible,input:focus-visible,select:focus-visib
 .source{font-size:13px}.source a{color:#0b6b3a}
 footer{background:#102018;color:#dfeee5;padding:24px 0;line-height:1.6}footer a{color:#7ee2ae}
 .count{font-weight:700;margin:8px 0 14px}
+.secnav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:0;background:#f4f7f5;z-index:5;scrollbar-width:none}
+.secnav a{white-space:nowrap;background:#fff;border:2px solid #0b8a4b;color:#0b3d2e;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:14px}
+.secnav a:hover{background:#0b8a4b;color:#fff}
+.catsec{margin:26px 0 8px;scroll-margin-top:64px}.catsec>h2{font-size:24px;color:#0b3d2e;margin:0 0 4px}
+.catsec .secsub{color:#43534a;margin:0 0 12px;line-height:1.45}.catsec .seccount{background:#0b8a4b;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;vertical-align:middle}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+
 @media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.logo{font-size:28px}}
 @media(max-width:520px){.controls{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
 </style>
@@ -114,7 +121,8 @@ if(f==='off'||f==='preco'){cards.sort(function(a,c){return f==='off'?c.dataset.o
 <label>Ordenar<select id="sort" aria-label="Ordenar cupons"><option value="discount">Maior desconto</option><option value="store">Loja A–Z</option><option value="expiring">Validade mais próxima</option></select></label>
 </div>
 <p class="count" id="count" aria-live="polite"></p>
-<section class="grid" id="grid" aria-label="Lista de cupons"></section>
+<nav class="secnav" id="secnav" aria-label="Seções do site"></nav>
+<div id="grid" aria-label="Cupons por seção e categoria"></div>
 <p id="empty" hidden>Nenhum cupom encontrado com esses filtros.</p>
 </main>
 <footer><div class="wrap">
@@ -392,7 +400,18 @@ function render(){
  if(sort.value==='expiring')list.sort((a,b)=>(a[6]||'9999').localeCompare(b[6]||'9999'));
  count.textContent=list.length+' cupom(ns) encontrado(s) de '+C.length+' no catálogo.';
  empty.hidden=list.length>0;
- grid.innerHTML=list.map(c=>{
+ const MACRO=[
+  ["eletro-cupons","⚡ Eletrodomésticos e Casa","Cupons para eletrodomésticos, casa, decoração, construção e ferramentas.",["Eletrodomésticos","Casa e Decoração","Construção e Ferramentas"]],
+  ["eletronicos","📱 Eletrônicos, Celulares e Games","Tecnologia, smartphones, informática, games e consoles.",["Eletrônicos e Tecnologia","Celulares e Smartphones","Informática e Games","Games e Consoles"]],
+  ["moda","👗 Moda e Calçados","Moda feminina, masculina, calçados e acessórios.",["Moda Feminina","Moda Masculina","Calçados e Acessórios"]],
+  ["beleza-saude","💄 Beleza, Saúde e Farmácia","Cosméticos, cuidados pessoais, saúde e farmácias.",["Beleza e Cosméticos","Saúde e Farmácia"]],
+  ["mercado-delivery","🛒 Mercado, Restaurantes e Delivery","Supermercados, alimentação, restaurantes e delivery.",["Supermercados e Alimentação","Restaurantes e Delivery"]],
+  ["viagens","✈️ Viagens e Transporte","Viagens, hotéis, passagens aéreas e mobilidade.",["Viagens e Turismo","Hotéis e Hospedagem","Passagens Aéreas","Transporte e Mobilidade"]],
+  ["esportes-pet","🏋️ Esportes e Pet","Esportes, academia e produtos para animais.",["Esportes e Academia","Pet Shops e Produtos para Animais"]],
+  ["educacao-servicos","🎓 Educação, Livros e Serviços","Cursos, livros, papelaria, serviços e assinaturas.",["Educação e Cursos","Livros e Papelaria","Serviços e Assinaturas"]],
+  ["autos-outros","🏷️ Automóveis e Outros","Automóveis, acessórios e demais ofertas do catálogo.",["Automóveis e Acessórios","Outros"]]
+ ];
+ const cardHtml=c=>{
   const src=SRC[c[8]];
   return `<article class="card">
    <div class="top"><div class="avatar" aria-hidden="true">${esc(initials(c[0]))}</div><div class="store">${esc(c[0])}</div><span class="badge ${c[7]}">${c[7]==='valid'?'VÁLIDO':'NÃO VERIFICADO'}</span></div>
@@ -402,7 +421,18 @@ function render(){
    <div class="code">${esc(c[1])}</div>
    <button class="copy" type="button" data-code="${esc(c[1])}">COPIAR CUPOM</button>
    <p class="source">Fonte: <a href="${esc(src[1])}" target="_blank" rel="noopener noreferrer">${esc(src[0])}</a></p>
-  </article>`}).join('');
+  </article>`};
+ const used=new Set(); let html='';
+ MACRO.forEach(([id,titulo,sub,cs])=>{
+  const items=list.filter(c=>!used.has(c)&&c[9].some(k=>cs.includes(k)));
+  items.forEach(c=>used.add(c));
+  if(!items.length)return;
+  html+=`<section class="catsec" id="sec-${id}"><h2>${titulo} <span class="seccount">${items.length}</span></h2><p class="secsub">${sub} Categorias: ${cs.join(' · ')}</p><div class="grid">${items.map(cardHtml).join('')}</div></section>`;
+ });
+ const resto=list.filter(c=>!used.has(c));
+ if(resto.length)html+=`<section class="catsec" id="sec-mais"><h2>➕ Mais cupons <span class="seccount">${resto.length}</span></h2><p class="secsub">Outras categorias do catálogo.</p><div class="grid">${resto.map(cardHtml).join('')}</div></section>`;
+ grid.innerHTML=html;
+ document.getElementById('secnav').innerHTML='<a href="#eletrodomesticos">⚡ Eletrodomésticos em promoção</a>'+MACRO.filter(([id])=>document.getElementById('sec-'+id)).map(([id,titulo])=>`<a href="#sec-${id}">${titulo}</a>`).join('');
  grid.querySelectorAll('button.copy').forEach(b=>b.addEventListener('click',async()=>{
   const code=b.dataset.code;
   try{await navigator.clipboard.writeText(code)}catch(e){const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
